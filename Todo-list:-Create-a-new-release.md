@@ -3,7 +3,14 @@ Make sure to complete every step correctly before going to the next step.
 </aside>
 
 - [ ] go to the develop branch: `git checkout develop`
-- [ ] run unittests located at `deephyper/tests/`with `pytest`
+- [ ] run unittests located at `deephyper/tests/` with:
+```
+$ pytest
+```
+- [ ] run doctests located at `deephyper/docs/` with:
+```
+$ make doctest
+```
 - [ ] check the `deephyper/__version__.py` and edit `VERSION`
 - [ ] start the git flow release branch `git flow release start` ...
 - [ ] set the version such as `v*.*.*` equal to `VERSION`
