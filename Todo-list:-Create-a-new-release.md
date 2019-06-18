@@ -2,6 +2,7 @@
 Make sure to complete every step correctly before going to the next step.
 </aside>
 
+### For All
 - [ ] go to the develop branch: `git checkout develop`
 - [ ] run unittests located at `deephyper/tests/` with:
 ```
@@ -11,12 +12,23 @@ $ pytest
 ```
 $ make doctest
 ```
-- [ ] check the `deephyper/__version__.py` and edit `VERSION`
-- [ ] start the git flow release branch `git flow release start` ...
+- [ ] check the `deephyper/__version__.py`, edit `VERSION` and `__version_suffix__`
+- [ ] start the git flow release branch:
+```
+$ git flow release start
+```
 - [ ] set the version such as `v*.*.*` equal to `VERSION`
-- [ ] end the release `git flow release finish`
-- [ ] push commits and tags: `git push origin --tags`
+- [ ] end the release:
+```
+$ git flow release finish
+```
+- [ ] push commits and tags: 
+```
+$ git push origin --tags
+```
 - [ ] make sure to be on the correct branch/tag
+
+### For final release only
 - [ ] build and publish the wheel to `https://test.pypi.org/`: `python setup.py testupload`
 - [ ] try to install the wheel upload to Test PyPI: `python setup.py testinstall`
 - [ ] build and publish the wheel to `https://pypi.org/`: `python setup.py upload`
