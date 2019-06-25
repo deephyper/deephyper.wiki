@@ -33,3 +33,14 @@ $ git push origin --tags
 - [ ] try to install the wheel upload to Test PyPI: `python setup.py testinstall`
 - [ ] build and publish the wheel to `https://pypi.org/`: `python setup.py upload`
 - [ ] try to install the wheel upload to PyPI: `pip install deephyper==$VERSION`
+
+### For Theta
+If you want to print available DeepHyper modules:
+```
+module avail 2>&1 | grep deephyper
+```
+If you have write permissions to the `/soft/datascience/Deephyper` directory you can create a new module with:
+```
+export DH_VERSION=v0.1.0-beta0
+/soft/datascience/Deephyper/deploy.sh $DH_VERSION
+```
