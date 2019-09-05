@@ -15,9 +15,8 @@ $ make doctest
 - [ ] check the `deephyper/__version__.py`, edit `VERSION` and `__version_suffix__`
 - [ ] start the git flow release branch:
 ```
-$ git flow release start
+$ git flow release start <version>
 ```
-- [ ] set the version such as `v*.*.*` equal to `VERSION`
 - [ ] end the release:
 ```
 $ git flow release finish
