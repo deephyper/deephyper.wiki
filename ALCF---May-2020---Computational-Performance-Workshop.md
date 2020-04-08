@@ -10,7 +10,7 @@
   * Providing a tool to use AI capabilities quickly and efficiently
 
 
-## What we are going to do?
+## What are we going to do?
 
 Over 4 examples we are going to discover the different ideas used in automatic machine and deep learning.
 
