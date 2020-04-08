@@ -43,6 +43,16 @@ foo@mylaptop:~/sandbox> source activate dh-env
 
 ## Example 1 - AutoML with the Iris dataset
 
+```python
+>>> from sklearn.neighbors import KNeighborsClassifier
+>>> from deephyper.baseline import BaseClassifierPipeline
+>>> from sklearn.datasets import load_breast_cancer
+>>> load_data = lambda : load_breast_cancer(return_X_y=True)
+>>> baseline_classifier = BaseClassifier(KNeighborsClassifier(), load_data)
+>>> baseline_classifier.run()
+Not Weighted Accuracy:  0.9521276595744681
+```
+
 ```console
 deephyper-analytics hps -p results.csv
 ```
