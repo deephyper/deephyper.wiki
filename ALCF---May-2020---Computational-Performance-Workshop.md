@@ -26,6 +26,10 @@ foo@thetalogin:/projects/datascience/foo/sandbox> source dh-env/bin/activate
 (dh-env) foo@thetalogin:/projects/datascience/foo/sandbox> balsam init dh_db
 (dh-env) foo@thetalogin:/projects/datascience/foo/sandbox> source balsamactivate dh_db
 [BalsamDB: dh_db] (dh-env) foo@thetalogin:/projects/datascience/foo/sandbox> balsam app --name EVO --exec "$(which python) -m deephyper.search.nas.regevo"
+```
+
+## Create and Submit a Job
+```console
 [BalsamDB: dh_db] (dh-env) foo@thetalogin:/projects/datascience/foo/sandbox> balsam job --name adrp_debug --workflow adrp_debug --app EVO --num-nodes 1 --args "--evaluator balsam --problem covid19NAS.adrp_p1.problem.Problem" 
 [BalsamDB: dh_db] (dh-env) foo@thetalogin:/projects/datascience/foo/sandbox> balsam submit-launch --job-mode mpi -n 4 -t 30 -q debug-cache-quad -A datascience --wf-filter adrp_debug
 ```
