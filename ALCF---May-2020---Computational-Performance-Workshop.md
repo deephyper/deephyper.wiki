@@ -14,13 +14,11 @@
 
 Over 4 examples we are going to discover the different ideas used in automatic machine and deep learning.
 
-* Example 1 - AutoML with the Iris dataset
+* Example 1 - AutoML with the Breast Cancer Wisconsin dataset 
 
-* Example 2 - AutoML with the Digits dataset
+* Example 2 - Hyperparameter search for Deep Neural Networks
 
-* Example 3 - Hyperparameter search for Deep Neural Networks
-
-* Example 4 - AutoDL with Neural Architecture Search for Deep Neural Networks
+* Example 3 - AutoDL with Neural Architecture Search for Deep Neural Networks
 
 ## Good Practice
 
@@ -41,7 +39,7 @@ foo@mylaptop:~/sandbox> source activate dh-env
 (dh-env) foo@mylaptop:~/sandbox> pip install 'deephyper[analytics]'
 ```
 
-## Example 1 - AutoML with the Iris dataset
+## Example 1 - AutoML with the Breast Cancer Wisconsin dataset 
 
 ```python
 >>> from sklearn.neighbors import KNeighborsClassifier
@@ -57,11 +55,9 @@ Not Weighted Accuracy:  0.9521276595744681
 deephyper-analytics hps -p results.csv
 ```
 
-## Example 2 - AutoML with the Digits dataset
+## Example 2 - Hyperparameter search for Deep Neural Networks
 
-## Example 3 - Hyperparameter search for Deep Neural Networks
-
-## Example 4 - AutoDL with Neural Architecture Search for Deep Neural Networks
+## Example 3 - AutoDL with Neural Architecture Search for Deep Neural Networks
 
 # Part 2 - Theta
 
