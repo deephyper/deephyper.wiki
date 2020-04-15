@@ -39,6 +39,11 @@ foo@mylaptop:~/sandbox> source activate dh-env
 (dh-env) foo@mylaptop:~/sandbox> pip install 'deephyper[analytics]'
 ```
 
+```console
+(dh-env) foo@mylaptop:~/sandbox> deephyper start-project dh_projects
+(dh-env) foo@mylaptop:~/sandbox> cd dh_projects/dh_projects/
+```
+
 ## Example 1 - AutoML with the Breast Cancer Wisconsin dataset 
 
 ```python
@@ -49,6 +54,35 @@ foo@mylaptop:~/sandbox> source activate dh-env
 >>> baseline_classifier = BaseClassifierPipeline(KNeighborsClassifier(), load_data)
 >>> baseline_classifier.run()
 Not Weighted Accuracy:  0.9521276595744681
+```
+
+```
+(dh-env) foo@mylaptop:~/sandbox> deephyper new-problem breast_cancer
+```
+
+In a `run.py` file:
+
+```python
+import numpy as np
+
+from deephyper.search.hps.automl.classifier import autosklearn1
+
+
+def load_data():
+    from sklearn.datasets import load_breast_cancer
+
+    X, y = load_breast_cancer(return_X_y=True)
+    print(np.shape(X))
+    print(np.shape(y))
+    return X, y
+
+
+def run(config):
+    return autosklearn1.run(config, load_data)
+```
+
+```console
+(dh-env) foo@mylaptop:~/sandbox> python -m deephyper.search.hps.ambs --problem deephyper.benchmark.hps.autosklearn1.Problem --run deephyper.benchmark.hps.autosklearn1.run_breast_cancer.run --evaluator subprocess
 ```
 
 ```console
