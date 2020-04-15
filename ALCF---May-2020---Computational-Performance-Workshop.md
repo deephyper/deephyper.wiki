@@ -56,7 +56,7 @@ foo@mylaptop:~/sandbox> source activate dh-env
 Not Weighted Accuracy:  0.9521276595744681
 ```
 
-```
+```console
 (dh-env) foo@mylaptop:~/sandbox> deephyper new-problem breast_cancer
 ```
 
