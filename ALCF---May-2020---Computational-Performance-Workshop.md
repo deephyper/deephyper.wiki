@@ -27,9 +27,38 @@ Over 4 examples we are going to discover the different ideas used in automatic m
 * Always test in a debug-queue first: `debug-cache-quad` or `debug-flat-quad`
 * Always take the time to analyze and understand the results of each experiment before submitting many
 
+## Some tips
+
+### Documentation
+
+The documentation can be accessed at [deephyper.readthedocs.io](https://deephyper.readthedocs.io/)
+
+### Transfering data between Theta and your local machine
+
+From Theta to your laptop:
+```console
+foo@mylaptop:~> scp -r username@theta.alcf.anl.gov:/path_to_file /path_on_local_machine
+```
+
+From your laptop to Theta:
+```console
+foo@mylaptop:~> scp -r /path_on_local_machine username@theta.alcf.anl.gov:/path_to_file
+```
+
+### Contacts
+
+* Prasanna - [pbalapra@anl.gov](mailto:pbalapra@anl.gov)
+* Romain - [romainegele@gmail.com](mailto:romainegele@gmail.com)
+* Misha - [msalim@anl.gov](mailto:msalim@anl.gov)
+* Romit - [rmaulik@anl.gov](mailto:rmaulik@anl.gov)
+
 # Part 1 - Local Machine
 
 ## Install
+
+Before starting it is required to have Anaconda/Conda available at [Anaconda installation](https://docs.anaconda.com/anaconda/install/). We also recommend you to use the [Visual Studio Code Editor](https://code.visualstudio.com/) for some visualization part of this tutorial. If you install Visual Studio Code we are going to use two plugins that you can install:
+* Rainbow CSV - [link for installation](https://marketplace.visualstudio.com/items?itemName=mechatroner.rainbow-csv)
+* SandDance - [link for installation](https://marketplace.visualstudio.com/items?itemName=msrvida.vscode-sanddance)
 
 ```console
 foo@mylaptop:~> mkdir sandbox
@@ -39,12 +68,27 @@ foo@mylaptop:~/sandbox> source activate dh-env
 (dh-env) foo@mylaptop:~/sandbox> pip install 'deephyper[analytics]'
 ```
 
+Create a deephyper project. It is just a Python package where your different problems will be defined.
+
 ```console
 (dh-env) foo@mylaptop:~/sandbox> deephyper start-project dh_projects
 (dh-env) foo@mylaptop:~/sandbox> cd dh_projects/dh_projects/
 ```
 
 ## Example 1 - AutoML with the Breast Cancer Wisconsin dataset 
+
+We are going to start by looking at the famous [breast cancer Wisconsin dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html) available in Scikit-learn.
+
+
+|  Characteristics  |     Values     |
+|-------------------|:--------------:|
+| Classes           |        2       |
+| Samples per class |  212(M),357(B) |
+| Samples total     |       569      |
+| Dimensionality    |       30       |
+| Features          | real, positive |
+
+After looking at the characteristics of our dataset let us try a baseline classifier to evaluate the difficulty of our problem. Execute the following commands in your Python shell:
 
 ```python
 >>> from sklearn.neighbors import KNeighborsClassifier
@@ -56,11 +100,14 @@ foo@mylaptop:~/sandbox> source activate dh-env
 Not Weighted Accuracy:  0.9521276595744681
 ```
 
+Now that we have a baseline let us see if we can find something better. We are going to create our first deephyper problem called `breast_cancer`. First, verify that you are inside the `dh_projects/dh_projects/` folder, then create the problem with the deephyper command line:
+
 ```console
-(dh-env) foo@mylaptop:~/sandbox> deephyper new-problem breast_cancer
+(dh-env) foo@mylaptop:~/sandbox/dh_projects/dh_projects> deephyper new-problem breast_cancer
+(dh-env) foo@mylaptop:~/sandbox/dh_projects/dh_projects/breast_cancer> cd breast_cancer/
 ```
 
-In a `run.py` file:
+By curiosity, you can check the content of the files in this folder. You should have 3 files: `load_data.py`, `problem.py` and `run.py`. We advise you to follow this organization but if you feel confident enough with Python modify is as you which. For this first example, we are lucky because we need only to edit one file, open `run.py` and replace the present code by the following one:
 
 ```python
 import numpy as np
@@ -81,9 +128,12 @@ def run(config):
     return autosklearn1.run(config, load_data)
 ```
 
+Now run the following command line to execute the previous problem:
 ```console
-(dh-env) foo@mylaptop:~/sandbox> python -m deephyper.search.hps.ambs --problem deephyper.benchmark.hps.autosklearn1.Problem --run deephyper.benchmark.hps.autosklearn1.run_breast_cancer.run --evaluator subprocess
+(dh-env) foo@mylaptop:~/sandbox/dh_projects/dh_projects/breast_cancer> python -m deephyper.search.hps.ambs --problem deephyper.benchmark.hps.autosklearn1.Problem --run dh_projects.breast_cancer.run.run --evaluator subprocess --max-evals 200
 ```
+
+You should quickly start seeing outputs in your terminal with the prefix `DH-OUTPUT`. While you can wait for the execution to reach the 200 evaluations defined by the `--max-evals` argument you can also download a result file we provide you at LINK. You can also open the local `results.cv` file you have located at `dh_projects/dh_projects/breast_cancer/results.csv`. Open this file with Visual Studio Code
 
 ```console
 deephyper-analytics hps -p results.csv
