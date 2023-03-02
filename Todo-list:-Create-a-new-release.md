@@ -19,7 +19,7 @@ $ git flow release start <version>
 ```
 - [ ] end the release:
 ```
-$ git flow release finish
+$ EDITOR=vim git flow release finish <version>
 ```
 - [ ] push commits and tags: 
 ```
